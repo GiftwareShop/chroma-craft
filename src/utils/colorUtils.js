@@ -178,6 +178,41 @@ export function getComplementaryColor(hex) {
 }
 
 /**
+ * Generate split-complementary colors (complementary ± 30 degrees)
+ */
+export function getSplitComplementaryColors(hex) {
+  const rgb = hexToRgb(hex);
+  if (!rgb) return [];
+  
+  const hsl = rgbToHsl(rgb.r, rgb.g, rgb.b);
+  const colors = [];
+  
+  // Split-complementary colors are 30 degrees on either side of the complementary
+  const split1Hue = (hsl.h + 150) % 360; // 180 - 30
+  const split2Hue = (hsl.h + 210) % 360; // 180 + 30
+  
+  const split1Hsl = {
+    h: split1Hue,
+    s: hsl.s,
+    l: hsl.l
+  };
+  
+  const split2Hsl = {
+    h: split2Hue,
+    s: hsl.s,
+    l: hsl.l
+  };
+  
+  const split1Rgb = hslToRgb(split1Hsl.h, split1Hsl.s, split1Hsl.l);
+  const split2Rgb = hslToRgb(split2Hsl.h, split2Hsl.s, split2Hsl.l);
+  
+  colors.push(rgbToHex(split1Rgb.r, split1Rgb.g, split1Rgb.b));
+  colors.push(rgbToHex(split2Rgb.r, split2Rgb.g, split2Rgb.b));
+  
+  return colors;
+}
+
+/**
  * Generate analogous colors (colors next to each other on the color wheel)
  */
 export function getAnalogousColors(hex, count = 3) {

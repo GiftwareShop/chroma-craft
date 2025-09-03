@@ -4,6 +4,7 @@ import { HexColorPicker } from 'react-colorful';
 import { useAppStore } from '../store/useAppStore';
 import {
   getComplementaryColor,
+  getSplitComplementaryColors,
   getAnalogousColors,
   getTriadicColors,
   getMonochromaticColors,
@@ -18,6 +19,10 @@ export default function ColorMatcher() {
   // Generate color suggestions
   const complementaryColor = useMemo(() => {
     return getComplementaryColor(selectedColor);
+  }, [selectedColor]);
+
+  const splitComplementaryColors = useMemo(() => {
+    return getSplitComplementaryColors(selectedColor);
   }, [selectedColor]);
 
   const analogousColors = useMemo(() => {
@@ -39,16 +44,16 @@ export default function ColorMatcher() {
   const ColorSwatch = ({ color, label, showName = false }) => (
     <div className="flex flex-col items-center">
       <div
-        className="w-16 h-16 rounded-lg border-2 border-gray-300 dark:border-gray-600 cursor-pointer hover:scale-105 transition-transform shadow-md"
+        className="w-16 h-16 rounded-lg border-2 border-gray-300 cursor-pointer hover:scale-105 transition-transform shadow-md"
         style={{ backgroundColor: color }}
         onClick={() => handleAddColor(color)}
         title={`Add ${color} to palette`}
       />
-      <span className="text-xs mt-1 text-center text-gray-600 dark:text-gray-400">
+      <span className="text-xs mt-1 text-center text-gray-600">
         {color.toUpperCase()}
       </span>
       {showName && (
-        <span className="text-xs text-gray-500 dark:text-gray-500">
+        <span className="text-xs text-gray-500">
           {getColorName(color)}
         </span>
       )}
@@ -57,7 +62,7 @@ export default function ColorMatcher() {
 
   const ColorGrid = ({ colors, title, showNames = false }) => (
     <div className="mb-6">
-      <h3 className="text-md font-semibold mb-3 text-gray-800 dark:text-gray-200">
+      <h3 className="text-md font-semibold mb-3 text-gray-800">
         {title}
       </h3>
       <div className="grid grid-cols-5 gap-3">
@@ -74,21 +79,21 @@ export default function ColorMatcher() {
   );
 
   return (
-    <div className="p-4 bg-white dark:bg-gray-800 mb-6">
+    <div className="p-4 bg-white mb-6">
       <div className="flex justify-between items-center mb-4">
         <h2 className="text-lg font-semibold">Color Suggestions</h2>
       </div>
 
       {/* Color Picker */}
       <div className="mb-6">
-        <h3 className="text-md font-semibold mb-3 text-gray-800 dark:text-gray-200">
+        <h3 className="text-md font-semibold mb-3 text-gray-800">
           Base Color
         </h3>
         <div className="flex flex-col items-center">
           <HexColorPicker color={selectedColor} onChange={setSelectedColor} />
           <div className="mt-3 flex items-center gap-3">
             <div
-              className="w-12 h-12 rounded-lg border-2 border-gray-300 dark:border-gray-600 cursor-pointer hover:scale-105 transition-transform shadow-md"
+              className="w-12 h-12 rounded-lg border-2 border-gray-300 cursor-pointer hover:scale-105 transition-transform shadow-md"
               style={{ backgroundColor: selectedColor }}
               onClick={() => handleAddColor(selectedColor)}
               title={`Add ${selectedColor} to palette`}
@@ -105,6 +110,12 @@ export default function ColorMatcher() {
         <ColorGrid
           colors={[complementaryColor].filter(Boolean)}
           title="Complementary Color"
+          showNames={true}
+        />
+
+        <ColorGrid
+          colors={splitComplementaryColors}
+          title="Split-Complementary Colors"
           showNames={true}
         />
 
@@ -127,8 +138,8 @@ export default function ColorMatcher() {
         />
       </div>
 
-      <div className="mt-6 p-3 bg-gray-50 dark:bg-gray-700 rounded-md">
-        <p className="text-sm text-gray-600 dark:text-gray-400">
+      <div className="mt-6 p-3 bg-gray-50 rounded-md">
+        <p className="text-sm text-gray-600">
           💡 Click on any color swatch to add it to your current palette!
         </p>
       </div>

@@ -23,7 +23,7 @@ export default function ColorList() {
   };
 
   return (
-    <div className="p-4 bg-white dark:bg-gray-800 mb-6">
+    <div className="p-4 bg-white mb-6">
       <div className="flex justify-between items-center mb-3">
         <h2 className="text-lg font-semibold">Your Colors</h2>
         <div className="flex gap-2">
@@ -55,7 +55,7 @@ export default function ColorList() {
       </div>
 
       {showSaveDialog && (
-        <div className="mb-4 p-3 bg-gray-50 dark:bg-gray-700 rounded-md">
+        <div className="mb-4 p-3 bg-gray-50 rounded-md">
           <label htmlFor="palette-name" className="block text-sm font-medium mb-2">
             Palette Name:
           </label>
@@ -66,7 +66,7 @@ export default function ColorList() {
               value={paletteName}
               onChange={(e) => setPaletteName(e.target.value)}
               placeholder="Enter palette name..."
-              className="flex-1 px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-800 text-gray-900 dark:text-white"
+              className="flex-1 px-3 py-2 border border-gray-300 rounded-md bg-white text-gray-900"
               onKeyPress={(e) => e.key === 'Enter' && handleSavePalette()}
               autoFocus
             />

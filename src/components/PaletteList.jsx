@@ -8,7 +8,7 @@ export default function PaletteList() {
   const loadPalette = useAppStore((state) => state.loadPalette);
 
   return (
-    <div className="p-4 bg-white dark:bg-gray-800 mb-6">
+    <div className="p-4 bg-white mb-6">
       <div className="flex justify-between items-center mb-3">
         <h2 className="text-lg font-semibold">Saved Palettes</h2>
         {palettes.length > 0 && (
@@ -28,7 +28,7 @@ export default function PaletteList() {
           {palettes.map((p) => (
             <div
               key={p.id}
-              className="flex justify-between items-center p-3 border rounded-md bg-gray-50 dark:bg-gray-700 hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors"
+              className="flex justify-between items-center p-3 border rounded-md bg-gray-50 hover:bg-gray-100 transition-colors"
             >
               <div className="flex-1">
                 <h3 className="font-medium text-sm">{p.name}</h3>
@@ -36,7 +36,7 @@ export default function PaletteList() {
                   {p.colors.map((color, i) => (
                     <div
                       key={i}
-                      className="w-6 h-6 rounded border border-gray-300 dark:border-gray-600"
+                      className="w-6 h-6 rounded border border-gray-300"
                       style={{ backgroundColor: color }}
                       title={color}
                     />
