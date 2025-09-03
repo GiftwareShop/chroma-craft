@@ -50,7 +50,7 @@ export const useAppStore = create(
         };
         
         set((state) => ({
-          palettes: [...state.palettes, newPalette],
+          palettes: [newPalette, ...state.palettes],
         }));
       },
 

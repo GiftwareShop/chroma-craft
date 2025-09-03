@@ -207,6 +207,24 @@ export default function ColorMatcher() {
                       setSelectedColor(value);
                     }
                   }}
+                  onPaste={(e) => {
+                    e.preventDefault();
+                    const pastedText = e.clipboardData.getData('text');
+                    // Clean the pasted text - remove any whitespace and ensure it starts with #
+                    let cleanText = pastedText.trim().toUpperCase();
+                    if (!cleanText.startsWith('#')) {
+                      cleanText = '#' + cleanText;
+                    }
+                    // Validate and set if it's a valid hex color
+                    if (/^#[0-9A-F]{6}$/.test(cleanText)) {
+                      setSelectedColor(cleanText);
+                    } else if (/^#[0-9A-F]{3}$/.test(cleanText)) {
+                      // Convert 3-digit hex to 6-digit
+                      const hex = cleanText.slice(1);
+                      const expandedHex = '#' + hex.split('').map(char => char + char).join('');
+                      setSelectedColor(expandedHex);
+                    }
+                  }}
                   placeholder="#000000"
                   className="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg bg-white text-gray-900 focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all font-mono"
                 />
