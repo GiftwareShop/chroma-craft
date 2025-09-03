@@ -1,12 +1,53 @@
-# React + Vite
+# ChromaCraft – Build & Match Beautiful Color Palettes
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+ChromaCraft is an interactive color palette builder and matcher designed for designers, developers, and artists. Quickly create, manage, and test color combinations directly in your browser with an intuitive, lightweight interface.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Features
 
-## Expanding the ESLint configuration
+- **Palette Creation:** Easily create custom color palettes or use pre-made ones.
+- **Color Picker:** Fine-tune your colors with a smooth, responsive picker.
+- **Color Matching:** Find harmonious matches for your base colors using smart algorithms.
+- **Clipboard Support:** Copy colors or entire palettes to your clipboard with one click.
+- **Persistent State:** Your work is automatically saved locally.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+---
+
+## Use Cases
+
+- **UI/UX Design:** Build accessible and aesthetic color schemes.
+- **Game Development:** Create consistent color palettes for game assets.
+- **Web Development:** Quickly test color combinations for websites.
+- **Digital Art:** Experiment with color harmonies for illustrations.
+
+---
+
+## Installation
+
+1. Clone the repository:
+
+```bash
+git clone https://github.com/GiftwareShop/chroma-craft
+cd story-tree
+```
+
+2. Install Dependencies
+```bash
+npm install
+```
+
+## Running the Project
+```bash
+npm run dev
+```
+
+Open your browser and navigate to the URL shown in the terminal (http://localhost:5173).
+
+## Support & Community
+
+If you enjoy using this project, here are a few ways you can support and stay connected:
+
+- **Watch the Demo on YouTube:** [ChromaCraft Demo](https://www.youtube.com/watch?v=dyypBaSiY8k) 
+- **Follow me on X:** [@xGiftware](https://x.com/xGiftware)   
+- **Support the Project:** [Donate](https://buy.stripe.com/00waEW8uV3ZOe2nfiGb7y01)
