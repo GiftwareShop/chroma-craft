@@ -4,9 +4,12 @@ import { persist } from 'zustand/middleware';
 
 export const useAppStore = create(
   persist(
-    (set) => ({
+    (set, get) => ({
       // Current active palette
       colors: [],
+      
+      // Saved palettes
+      palettes: [],
 
       // Add a new color to the current palette
       addColor: (color) =>
@@ -30,6 +33,46 @@ export const useAppStore = create(
 
       // Clear all colors
       clearColors: () => set({ colors: [] }),
+
+      // Save current colors as a palette
+      savePalette: (name) => {
+        const { colors } = get();
+        if (colors.length === 0) return;
+        
+        const newPalette = {
+          id: Date.now(),
+          name: name || `Palette ${get().palettes.length + 1}`,
+          colors: colors.map(c => c.value),
+          createdAt: new Date().toISOString(),
+        };
+        
+        set((state) => ({
+          palettes: [...state.palettes, newPalette],
+        }));
+      },
+
+      // Load a palette into current colors
+      loadPalette: (paletteId) => {
+        const { palettes } = get();
+        const palette = palettes.find(p => p.id === paletteId);
+        if (palette) {
+          set({
+            colors: palette.colors.map((color, index) => ({
+              id: Date.now() + index,
+              value: color,
+            })),
+          });
+        }
+      },
+
+      // Remove a saved palette
+      removePalette: (paletteId) =>
+        set((state) => ({
+          palettes: state.palettes.filter(p => p.id !== paletteId),
+        })),
+
+      // Clear all saved palettes
+      clearPalettes: () => set({ palettes: [] }),
     }),
     {
       name: 'color-palette-storage', // localStorage key
