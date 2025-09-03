@@ -1,0 +1,109 @@
+{
+  "palettes": [
+    {
+      "id": "ocean-breeze",
+      "name": "Ocean Breeze",
+      "colors": ["#0066CC", "#0099FF", "#66CCFF", "#B3E5FC", "#E1F5FE"],
+      "category": "nature",
+      "description": "Cool blues inspired by ocean waves"
+    },
+    {
+      "id": "sunset-glow",
+      "name": "Sunset Glow",
+      "colors": ["#FF6B35", "#F7931E", "#FFD23F", "#FF9A9E", "#FFECD2"],
+      "category": "warm",
+      "description": "Warm oranges and yellows like a beautiful sunset"
+    },
+    {
+      "id": "forest-deep",
+      "name": "Forest Deep",
+      "colors": ["#2D5016", "#4A7C59", "#6B8E23", "#9ACD32", "#ADFF2F"],
+      "category": "nature",
+      "description": "Rich greens from deep forest to bright lime"
+    },
+    {
+      "id": "lavender-dreams",
+      "name": "Lavender Dreams",
+      "colors": ["#6A4C93", "#9B59B6", "#C39BD3", "#E8DAEF", "#F4ECF7"],
+      "category": "purple",
+      "description": "Soft purples and lavenders for a dreamy feel"
+    },
+    {
+      "id": "fire-embers",
+      "name": "Fire Embers",
+      "colors": ["#8B0000", "#DC143C", "#FF4500", "#FF6347", "#FFA07A"],
+      "category": "warm",
+      "description": "Hot reds and oranges like glowing embers"
+    },
+    {
+      "id": "arctic-chill",
+      "name": "Arctic Chill",
+      "colors": ["#191970", "#4169E1", "#87CEEB", "#B0E0E6", "#F0F8FF"],
+      "category": "cool",
+      "description": "Cool blues and whites like arctic ice"
+    },
+    {
+      "id": "autumn-leaves",
+      "name": "Autumn Leaves",
+      "colors": ["#8B4513", "#CD853F", "#DEB887", "#F4A460", "#FFE4B5"],
+      "category": "earth",
+      "description": "Warm browns and tans like fallen autumn leaves"
+    },
+    {
+      "id": "cherry-blossom",
+      "name": "Cherry Blossom",
+      "colors": ["#FFB6C1", "#FFC0CB", "#FFCCCB", "#FFE4E1", "#FFF0F5"],
+      "category": "pink",
+      "description": "Soft pinks like delicate cherry blossoms"
+    },
+    {
+      "id": "midnight-sky",
+      "name": "Midnight Sky",
+      "colors": ["#000080", "#191970", "#483D8B", "#6A5ACD", "#9370DB"],
+      "category": "dark",
+      "description": "Deep purples and blues like a starry night"
+    },
+    {
+      "id": "golden-hour",
+      "name": "Golden Hour",
+      "colors": ["#FFD700", "#FFA500", "#FF8C00", "#FF7F50", "#FF6347"],
+      "category": "warm",
+      "description": "Golden yellows and oranges like magic hour light"
+    },
+    {
+      "id": "mint-fresh",
+      "name": "Mint Fresh",
+      "colors": ["#00FF7F", "#00FA9A", "#98FB98", "#90EE90", "#F0FFF0"],
+      "category": "nature",
+      "description": "Fresh mint greens for a clean, modern look"
+    },
+    {
+      "id": "rose-garden",
+      "name": "Rose Garden",
+      "colors": ["#DC143C", "#FF1493", "#FF69B4", "#FFB6C1", "#FFE4E1"],
+      "category": "pink",
+      "description": "Rich roses from deep red to soft pink"
+    },
+    {
+      "id": "steel-blue",
+      "name": "Steel Blue",
+      "colors": ["#2F4F4F", "#4682B4", "#5F9EA0", "#87CEEB", "#B0C4DE"],
+      "category": "cool",
+      "description": "Professional blues and grays for business"
+    },
+    {
+      "id": "tropical-paradise",
+      "name": "Tropical Paradise",
+      "colors": ["#FF1493", "#00CED1", "#32CD32", "#FFD700", "#FF6347"],
+      "category": "vibrant",
+      "description": "Bright, tropical colors for energetic designs"
+    },
+    {
+      "id": "vintage-sepia",
+      "name": "Vintage Sepia",
+      "colors": ["#8B7355", "#A0522D", "#CD853F", "#DEB887", "#F5DEB3"],
+      "category": "earth",
+      "description": "Warm, vintage browns with sepia tones"
+    }
+  ]
+}

@@ -1,9 +1,10 @@
 // src/components/PaletteList.jsx
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useAppStore } from '../store/useAppStore';
 import { useClipboard } from '../hooks/useClipboard';
 import { hexToRgb, rgbToHsl } from '../utils/colorUtils';
 import Toast from './Toast';
+import premadePalettesData from '../data/premadePalettes.json';
 
 export default function PaletteList() {
   const palettes = useAppStore((state) => state.palettes);
@@ -16,7 +17,28 @@ export default function PaletteList() {
   const [editingId, setEditingId] = useState(null);
   const [editName, setEditName] = useState('');
   const [activeTab, setActiveTab] = useState('my-palettes'); // 'my-palettes' or 'schemes'
+  const [premadePalettes, setPremadePalettes] = useState([]);
+  const [selectedCategory, setSelectedCategory] = useState('all');
   const { copyToClipboard, toastPosition, isToastVisible, hideToast } = useClipboard();
+
+  // Load premade palettes on component mount
+  useEffect(() => {
+    setPremadePalettes(premadePalettesData.palettes);
+  }, []);
+
+  // Get unique categories from premade palettes
+  const getCategories = () => {
+    const categories = [...new Set(premadePalettes.map(palette => palette.category))];
+    return categories.sort();
+  };
+
+  // Filter palettes by selected category
+  const getFilteredPalettes = () => {
+    if (selectedCategory === 'all') {
+      return premadePalettes;
+    }
+    return premadePalettes.filter(palette => palette.category === selectedCategory);
+  };
 
   const handleStartEdit = (palette) => {
     setEditingId(palette.id);
@@ -64,6 +86,17 @@ export default function PaletteList() {
   const handleColorClick = (color, event) => {
     const formattedValue = getFormattedColorValue(color);
     copyToClipboard(formattedValue, colorFormat, event);
+  };
+
+  const handleLoadPremadePalette = (palette) => {
+    // Convert premade palette colors to the format expected by the store
+    const colors = palette.colors.map((color, index) => ({
+      id: Date.now() + index,
+      value: color
+    }));
+    
+    // Set the colors in the store (this will replace current colors)
+    useAppStore.setState({ colors });
   };
 
   return (
@@ -181,12 +214,86 @@ export default function PaletteList() {
         )
       ) : (
         // Schemes Tab
-        <div className="text-center py-12">
-          <div className="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
-            <span className="text-2xl text-gray-400">🎨</span>
+        <div>
+          {/* Category Filter */}
+          <div className="mb-6">
+            <div className="flex flex-wrap gap-2">
+              <button
+                onClick={() => setSelectedCategory('all')}
+                className={`px-3 py-1 text-xs font-medium rounded-full transition-colors ${
+                  selectedCategory === 'all'
+                    ? 'bg-blue-500 text-white'
+                    : 'bg-gray-200 text-gray-700 hover:bg-gray-300'
+                }`}
+              >
+                All ({premadePalettes.length})
+              </button>
+              {getCategories().map((category) => {
+                const count = premadePalettes.filter(p => p.category === category).length;
+                return (
+                  <button
+                    key={category}
+                    onClick={() => setSelectedCategory(category)}
+                    className={`px-3 py-1 text-xs font-medium rounded-full transition-colors capitalize ${
+                      selectedCategory === category
+                        ? 'bg-blue-500 text-white'
+                        : 'bg-gray-200 text-gray-700 hover:bg-gray-300'
+                    }`}
+                  >
+                    {category} ({count})
+                  </button>
+                );
+              })}
+            </div>
           </div>
-          <p className="text-gray-500 text-lg font-medium mb-2">Color Schemes</p>
-          <p className="text-gray-400 text-sm">Pre-made color schemes coming soon!</p>
+
+          {/* Filtered Palettes */}
+          <div className="space-y-4">
+            {getFilteredPalettes().length > 0 ? (
+              getFilteredPalettes().map((palette) => (
+                <div
+                  key={palette.id}
+                  className="p-4 border border-gray-200 rounded-xl bg-gray-50 hover:bg-gray-100 transition-all duration-200 hover:shadow-md"
+                >
+                  <div className="flex justify-between items-center mb-3">
+                    <div>
+                      <h3 className="font-semibold text-gray-800 mb-1">{palette.name}</h3>
+                      <p className="text-xs text-gray-500 font-medium">{palette.description}</p>
+                      <span className="inline-block px-2 py-1 text-xs bg-blue-100 text-blue-800 rounded-full mt-1">
+                        {palette.category}
+                      </span>
+                    </div>
+                    <button
+                      onClick={() => handleLoadPremadePalette(palette)}
+                      className="px-4 py-2 text-sm bg-green-500 hover:bg-green-600 text-white rounded-lg transition-colors font-medium shadow-sm hover:shadow-md"
+                      title="Load this palette"
+                    >
+                      Load
+                    </button>
+                  </div>
+                  <div className="flex gap-2">
+                    {palette.colors.map((color, i) => (
+                      <div
+                        key={i}
+                        className="w-8 h-8 rounded-lg border-2 border-gray-200 shadow-sm cursor-pointer hover:scale-110 transition-all duration-200"
+                        style={{ backgroundColor: color }}
+                        title={`Click to copy ${getFormattedColorValue(color)}`}
+                        onClick={(event) => handleColorClick(color, event)}
+                      />
+                    ))}
+                  </div>
+                </div>
+              ))
+            ) : (
+              <div className="text-center py-12">
+                <div className="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <span className="text-2xl text-gray-400">🔍</span>
+                </div>
+                <p className="text-gray-500 text-lg font-medium mb-2">No palettes found</p>
+                <p className="text-gray-400 text-sm">Try selecting a different category</p>
+              </div>
+            )}
+          </div>
         </div>
       )}
       
