@@ -1,14 +1,21 @@
-import { useState } from 'react'
-import './App.css'
+// src/App.jsx
+import { useEffect, useState } from 'react';
+import Header from './components/Header';
+import Home from './pages/Home';
 
-function App() {
-  const [count, setCount] = useState(0)
+export default function App() {
+  const [darkMode, setDarkMode] = useState(false);
+
+  useEffect(() => {
+    document.documentElement.classList.toggle('dark', darkMode);
+  }, [darkMode]);
 
   return (
-    <>
-      <h1>ColorKey</h1>
-    </>
-  )
+    <div className="min-h-screen flex flex-col">
+      <Header onToggleTheme={setDarkMode} />
+      <main className="flex-1">
+        <Home />
+      </main>
+    </div>
+  );
 }
-
-export default App
