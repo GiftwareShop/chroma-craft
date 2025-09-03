@@ -23,7 +23,7 @@ export default function ColorList() {
   };
 
   return (
-    <div className="p-4 border rounded-lg bg-white dark:bg-gray-800 shadow-sm">
+    <div className="p-4 bg-white dark:bg-gray-800 mb-6">
       <div className="flex justify-between items-center mb-3">
         <h2 className="text-lg font-semibold">Your Colors</h2>
         <div className="flex gap-2">
