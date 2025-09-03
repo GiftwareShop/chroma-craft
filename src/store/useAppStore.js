@@ -11,6 +11,9 @@ export const useAppStore = create(
       // Saved palettes
       palettes: [],
 
+      // Current color format for clipboard copying
+      colorFormat: 'hex',
+
       // Add a new color to the current palette
       addColor: (color) =>
         set((state) => ({
@@ -81,6 +84,9 @@ export const useAppStore = create(
 
       // Clear all saved palettes
       clearPalettes: () => set({ palettes: [] }),
+
+      // Set color format
+      setColorFormat: (format) => set({ colorFormat: format }),
     }),
     {
       name: 'color-palette-storage', // localStorage key

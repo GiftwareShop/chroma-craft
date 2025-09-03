@@ -1,6 +1,9 @@
 // src/components/PaletteList.jsx
 import { useState } from 'react';
 import { useAppStore } from '../store/useAppStore';
+import { useClipboard } from '../hooks/useClipboard';
+import { hexToRgb, rgbToHsl } from '../utils/colorUtils';
+import Toast from './Toast';
 
 export default function PaletteList() {
   const palettes = useAppStore((state) => state.palettes);
@@ -8,9 +11,11 @@ export default function PaletteList() {
   const clearPalettes = useAppStore((state) => state.clearPalettes);
   const loadPalette = useAppStore((state) => state.loadPalette);
   const updatePaletteName = useAppStore((state) => state.updatePaletteName);
+  const colorFormat = useAppStore((state) => state.colorFormat);
   
   const [editingId, setEditingId] = useState(null);
   const [editName, setEditName] = useState('');
+  const { copyToClipboard, toastPosition, isToastVisible, hideToast } = useClipboard();
 
   const handleStartEdit = (palette) => {
     setEditingId(palette.id);
@@ -36,6 +41,28 @@ export default function PaletteList() {
     } else if (e.key === 'Escape') {
       handleCancelEdit();
     }
+  };
+
+  const getFormattedColorValue = (hexColor) => {
+    switch (colorFormat) {
+      case 'rgb':
+        const rgb = hexToRgb(hexColor);
+        return rgb ? `rgb(${rgb.r}, ${rgb.g}, ${rgb.b})` : hexColor;
+      case 'hsl':
+        const rgbForHsl = hexToRgb(hexColor);
+        if (rgbForHsl) {
+          const hsl = rgbToHsl(rgbForHsl.r, rgbForHsl.g, rgbForHsl.b);
+          return `hsl(${hsl.h}, ${hsl.s}%, ${hsl.l}%)`;
+        }
+        return hexColor;
+      default:
+        return hexColor.toUpperCase();
+    }
+  };
+
+  const handleColorClick = (color, event) => {
+    const formattedValue = getFormattedColorValue(color);
+    copyToClipboard(formattedValue, colorFormat, event);
   };
 
   return (
@@ -108,9 +135,10 @@ export default function PaletteList() {
                 {p.colors.map((color, i) => (
                   <div
                     key={i}
-                    className="w-8 h-8 rounded-lg border-2 border-gray-200 shadow-sm"
+                    className="w-8 h-8 rounded-lg border-2 border-gray-200 shadow-sm cursor-pointer hover:scale-110 transition-all duration-200"
                     style={{ backgroundColor: color }}
-                    title={color}
+                    title={`Click to copy ${getFormattedColorValue(color)}`}
+                    onClick={(event) => handleColorClick(color, event)}
                   />
                 ))}
               </div>
@@ -120,6 +148,15 @@ export default function PaletteList() {
             </div>
           ))}
         </div>
+      )}
+      
+      {/* Toast notification */}
+      {isToastVisible && (
+        <Toast 
+          position={toastPosition}
+          isVisible={isToastVisible}
+          onClose={hideToast}
+        />
       )}
     </div>
   );
