@@ -5,19 +5,34 @@ import { persist } from 'zustand/middleware';
 export const useAppStore = create(
   persist(
     (set) => ({
-      palettes: [],
-      addPalette: (palette) =>
+      // Current active palette
+      colors: [],
+
+      // Add a new color to the current palette
+      addColor: (color) =>
         set((state) => ({
-          palettes: [...state.palettes, palette],
+          colors: [...state.colors, { id: Date.now(), value: color }],
         })),
-      removePalette: (id) =>
+
+      // Update an existing color
+      updateColor: (id, newColor) =>
         set((state) => ({
-          palettes: state.palettes.filter((p) => p.id !== id),
+          colors: state.colors.map((c) =>
+            c.id === id ? { ...c, value: newColor } : c
+          ),
         })),
-      clearPalettes: () => set({ palettes: [] }),
+
+      // Remove a single color
+      removeColor: (id) =>
+        set((state) => ({
+          colors: state.colors.filter((c) => c.id !== id),
+        })),
+
+      // Clear all colors
+      clearColors: () => set({ colors: [] }),
     }),
     {
-      name: 'color-app-storage', // localStorage key
+      name: 'color-palette-storage', // localStorage key
     }
   )
 );
