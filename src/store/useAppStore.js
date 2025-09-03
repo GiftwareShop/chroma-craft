@@ -71,6 +71,14 @@ export const useAppStore = create(
           palettes: state.palettes.filter(p => p.id !== paletteId),
         })),
 
+      // Update palette name
+      updatePaletteName: (paletteId, newName) =>
+        set((state) => ({
+          palettes: state.palettes.map(p =>
+            p.id === paletteId ? { ...p, name: newName } : p
+          ),
+        })),
+
       // Clear all saved palettes
       clearPalettes: () => set({ palettes: [] }),
     }),

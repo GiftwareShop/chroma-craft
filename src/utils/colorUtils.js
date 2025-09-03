@@ -1,4 +1,8 @@
 // src/utils/colorUtils.js
+import namer from 'color-namer';
+
+// Cache for color names to improve performance
+const colorNameCache = new Map();
 
 /**
  * Convert hex color to RGB
@@ -288,9 +292,85 @@ export function getMonochromaticColors(hex, count = 5) {
 }
 
 /**
- * Get color name from hex (basic color names)
+ * Get color name from hex using color-namer library with caching
  */
 export function getColorName(hex) {
+  // Ensure hex has # prefix and normalize to uppercase for consistent caching
+  const colorHex = hex.startsWith('#') ? hex.toUpperCase() : `#${hex.toUpperCase()}`;
+  
+  // Check cache first
+  if (colorNameCache.has(colorHex)) {
+    return colorNameCache.get(colorHex);
+  }
+  
+  let colorName;
+  
+  try {
+    // Get color names from multiple sources
+    const names = namer(colorHex);
+    
+    // Try different naming schemes in order of preference
+    if (names.ntc && names.ntc[0] && names.ntc[0].name) {
+      colorName = names.ntc[0].name;
+    } else if (names.pantone && names.pantone[0] && names.pantone[0].name) {
+      colorName = names.pantone[0].name;
+    } else if (names.x11 && names.x11[0] && names.x11[0].name) {
+      colorName = names.x11[0].name;
+    } else if (names.roygbiv && names.roygbiv[0] && names.roygbiv[0].name) {
+      colorName = names.roygbiv[0].name;
+    } else {
+      // Fallback to basic color detection if library fails
+      colorName = getBasicColorName(hex);
+    }
+  } catch (error) {
+    console.warn('Color naming failed:', error);
+    colorName = getBasicColorName(hex);
+  }
+  
+  // Cache the result
+  colorNameCache.set(colorHex, colorName);
+  
+  return colorName;
+}
+
+/**
+ * Clear the color name cache
+ */
+export function clearColorNameCache() {
+  colorNameCache.clear();
+}
+
+/**
+ * Get cache statistics
+ */
+export function getColorNameCacheStats() {
+  return {
+    size: colorNameCache.size,
+    entries: Array.from(colorNameCache.entries())
+  };
+}
+
+/**
+ * Preload common color names into cache
+ */
+export function preloadCommonColors() {
+  const commonColors = [
+    '#FF0000', '#00FF00', '#0000FF', '#FFFF00', '#FF00FF', '#00FFFF',
+    '#FFFFFF', '#000000', '#808080', '#FFA500', '#800080', '#008000',
+    '#FFC0CB', '#A52A2A', '#000080', '#FFD700', '#C0C0C0', '#800000'
+  ];
+  
+  commonColors.forEach(color => {
+    if (!colorNameCache.has(color)) {
+      getColorName(color);
+    }
+  });
+}
+
+/**
+ * Fallback basic color name detection
+ */
+function getBasicColorName(hex) {
   const rgb = hexToRgb(hex);
   if (!rgb) return 'Unknown';
   

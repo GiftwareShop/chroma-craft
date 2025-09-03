@@ -1,4 +1,5 @@
 // src/components/PaletteList.jsx
+import { useState } from 'react';
 import { useAppStore } from '../store/useAppStore';
 
 export default function PaletteList() {
@@ -6,15 +7,45 @@ export default function PaletteList() {
   const removePalette = useAppStore((state) => state.removePalette);
   const clearPalettes = useAppStore((state) => state.clearPalettes);
   const loadPalette = useAppStore((state) => state.loadPalette);
+  const updatePaletteName = useAppStore((state) => state.updatePaletteName);
+  
+  const [editingId, setEditingId] = useState(null);
+  const [editName, setEditName] = useState('');
+
+  const handleStartEdit = (palette) => {
+    setEditingId(palette.id);
+    setEditName(palette.name);
+  };
+
+  const handleSaveEdit = () => {
+    if (editName.trim() && editingId) {
+      updatePaletteName(editingId, editName.trim());
+      setEditingId(null);
+      setEditName('');
+    }
+  };
+
+  const handleCancelEdit = () => {
+    setEditingId(null);
+    setEditName('');
+  };
+
+  const handleKeyPress = (e) => {
+    if (e.key === 'Enter') {
+      handleSaveEdit();
+    } else if (e.key === 'Escape') {
+      handleCancelEdit();
+    }
+  };
 
   return (
-    <div className="p-4 bg-white mb-6">
-      <div className="flex justify-between items-center mb-3">
-        <h2 className="text-lg font-semibold">Saved Palettes</h2>
+    <div className="p-6 bg-white mb-6 rounded-xl shadow-sm border border-gray-100">
+      <div className="flex justify-between items-center mb-6">
+        <h2 className="text-xl font-bold text-gray-800">Saved Palettes</h2>
         {palettes.length > 0 && (
           <button
             onClick={clearPalettes}
-            className="px-3 py-1 text-sm bg-red-500 hover:bg-red-600 text-white rounded-md"
+            className="px-4 py-2 text-sm bg-red-500 hover:bg-red-600 text-white rounded-lg transition-colors font-medium shadow-sm hover:shadow-md"
           >
             Clear All
           </button>
@@ -22,46 +53,70 @@ export default function PaletteList() {
       </div>
 
       {palettes.length === 0 ? (
-        <p className="text-gray-500">No palettes yet. Add one above!</p>
+        <div className="text-center py-12">
+          <div className="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
+            <span className="text-2xl text-gray-400">📚</span>
+          </div>
+          <p className="text-gray-500 text-lg font-medium mb-2">No palettes yet</p>
+          <p className="text-gray-400 text-sm">Save your color combinations to access them later!</p>
+        </div>
       ) : (
-        <div className="space-y-3">
+        <div className="space-y-4">
           {palettes.map((p) => (
             <div
               key={p.id}
-              className="flex justify-between items-center p-3 border rounded-md bg-gray-50 hover:bg-gray-100 transition-colors"
+              className="p-4 border border-gray-200 rounded-xl bg-gray-50 hover:bg-gray-100 transition-all duration-200 hover:shadow-md"
             >
-              <div className="flex-1">
-                <h3 className="font-medium text-sm">{p.name}</h3>
-                <div className="flex gap-1 mt-2">
-                  {p.colors.map((color, i) => (
-                    <div
-                      key={i}
-                      className="w-6 h-6 rounded border border-gray-300"
-                      style={{ backgroundColor: color }}
-                      title={color}
-                    />
-                  ))}
+              <div className="flex justify-between items-center mb-3">
+                {editingId === p.id ? (
+                  <input
+                    type="text"
+                    value={editName}
+                    onChange={(e) => setEditName(e.target.value)}
+                    onKeyDown={handleKeyPress}
+                    onBlur={handleSaveEdit}
+                    className="px-3 py-1 text-sm font-semibold text-gray-800 border border-gray-300 rounded-lg bg-white focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
+                    autoFocus
+                  />
+                ) : (
+                  <h3 
+                    className="font-semibold text-gray-800 cursor-pointer hover:text-blue-600 transition-colors"
+                    onClick={() => handleStartEdit(p)}
+                    title="Click to edit name"
+                  >
+                    {p.name}
+                  </h3>
+                )}
+                <div className="flex gap-2">
+                  <button
+                    onClick={() => loadPalette(p.id)}
+                    className="px-4 py-2 text-sm bg-blue-500 hover:bg-blue-600 text-white rounded-lg transition-colors font-medium shadow-sm hover:shadow-md"
+                    title="Load this palette"
+                  >
+                    Load
+                  </button>
+                  <button
+                    onClick={() => removePalette(p.id)}
+                    className="px-4 py-2 text-sm bg-red-500 hover:bg-red-600 text-white rounded-lg transition-colors font-medium shadow-sm hover:shadow-md"
+                    title="Delete this palette"
+                  >
+                    Delete
+                  </button>
                 </div>
-                <p className="text-xs text-gray-500 mt-1">
-                  {new Date(p.createdAt).toLocaleDateString()}
-                </p>
               </div>
-              <div className="flex gap-2 ml-3">
-                <button
-                  onClick={() => loadPalette(p.id)}
-                  className="px-3 py-1 text-sm bg-blue-500 hover:bg-blue-600 text-white rounded"
-                  title="Load this palette"
-                >
-                  Load
-                </button>
-                <button
-                  onClick={() => removePalette(p.id)}
-                  className="px-3 py-1 text-sm bg-red-500 hover:bg-red-600 text-white rounded"
-                  title="Delete this palette"
-                >
-                  Delete
-                </button>
+              <div className="flex gap-2 mb-3">
+                {p.colors.map((color, i) => (
+                  <div
+                    key={i}
+                    className="w-8 h-8 rounded-lg border-2 border-gray-200 shadow-sm"
+                    style={{ backgroundColor: color }}
+                    title={color}
+                  />
+                ))}
               </div>
+              <p className="text-xs text-gray-500 font-medium">
+                Created {new Date(p.createdAt).toLocaleDateString()}
+              </p>
             </div>
           ))}
         </div>
